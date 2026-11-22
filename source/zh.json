@@ -299,6 +299,7 @@
 "refit recovery": "重拟合恢复率",
 "hits": "命中",
 "median KL, 0/8": "KL 中位数，0/8",
+"Driver-OMP median KL; seeds passing: 4/8 by mean KL, 2/8 on every prompt": "Driver-OMP 的 KL 中位数；按平均 KL 达标 4/8，按每条提示均达标 2/8（均按随机种子计）",
 "refit · 0.033 frozen": "重拟合 · 冻结 0.033",
 "refit · 0.038 frozen": "重拟合 · 冻结 0.038",
 "k = 8, fixed dose": "k = 8，固定剂量",
