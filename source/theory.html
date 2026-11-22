@@ -127,6 +127,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .chip:active{transform:scale(.96)}
 .chip[aria-pressed="true"]{background:var(--lime); border-color:var(--lime); color:var(--black)}
 .krow{display:flex; justify-content:space-between; align-items:baseline; gap:16px}
+.gk{text-transform:none}
 .kval{font-family:var(--mono); font-weight:500; font-size:calc(var(--u) * 18); color:var(--lime)}
 input[type=range]{width:100%; accent-color:var(--lime)}
 .reads{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:2px solid var(--panel); border-left:2px solid var(--panel)}
@@ -259,9 +260,13 @@ html[lang="zh-CN"] body{line-break:strict}
   .open .links{display:flex; position:fixed; top:calc(64px + env(safe-area-inset-top,0px)); left:0; right:0; flex-direction:column; align-items:flex-start; gap:12px; padding:24px var(--pl) 32px; background:var(--black); border-bottom:2px solid var(--rule-dark)}
   .open .links a{font-size:2rem; line-height:2.5rem}
 }
+@media (min-width:1041px) and (max-width:1260px){
+  .links .nav-ax{display:none}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:1ms !important; animation:none !important}
+  .t-title{transition:none !important}
 }
 </style>
 </head>
@@ -285,6 +290,7 @@ html[lang="zh-CN"] body{line-break:strict}
       <a href="./#experiments">Experiments</a>
       <a href="theory.html" aria-current="page">Theory</a>
       <a href="{{PAPER_URL}}" target="_blank" rel="noopener">Paper <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+      <a class="nav-ax" href="https://arxiv.org/abs/2611.04349" target="_blank" rel="noopener">arXiv <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
       <a href="https://github.com/zxzok/sparse-internal-control" target="_blank" rel="noopener">Code <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
     </nav>
     <div class="lang-sw" role="group" aria-label="Language / 语言" data-noi18n><button type="button" data-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-lang-btn="zh" aria-pressed="false">中文</button></div>
@@ -318,7 +324,7 @@ html[lang="zh-CN"] body{line-break:strict}
     <div class="step">
       <p class="label">01 / Specify</p>
       <h3 class="disp">The behavior</h3>
-      <p>Choose a scalar readout \(b\), a target \(\tau_i\) for each target prompt \(x_i\), and a panel of off-target prompts \(\tilde x_j\) whose outputs must not move.</p>
+      <p>Choose a readout \(b\), a target \(\tau_i\) for each target prompt \(x_i\), and a panel of off-target prompts \(\tilde x_j\) whose outputs must not move.</p>
       <div class="box">\(q_i = \tau_i - b_\theta(x_i)\)</div>
     </div>
     <div class="step">
@@ -373,7 +379,7 @@ html[lang="zh-CN"] body{line-break:strict}
           <button class="chip" type="button" data-v="4" aria-pressed="false">\(v_5\)</button>
         </div>
       </div>
-      <div><div class="krow"><label class="xp-k" for="kappa">Energy budget κ</label><span class="kval" id="kappa-num">κ = 4.00</span></div><input type="range" id="kappa" min="0.25" max="9" step="0.05" value="4"></div>
+      <div><div class="krow"><label class="xp-k" for="kappa">Energy budget <span class="gk">κ</span></label><span class="kval" id="kappa-num">κ = 4.00</span></div><input type="range" id="kappa" min="0.25" max="9" step="0.05" value="4"></div>
       <dl class="reads">
         <div><dt>\(\operatorname{rank} \bar G_S\)</dt><dd id="r-rank">2</dd></div>
         <div><dt>\(\bar q \in \operatorname{range}(\bar G_S)\)</dt><dd id="r-range">yes</dd></div>
@@ -393,7 +399,7 @@ html[lang="zh-CN"] body{line-break:strict}
   <h2 class="disp h2" id="h-res">Six results.</h2>
   <p class="lead">From the effect dictionary to the selectors: what the local analysis guarantees, and where the nonlinear model takes over.</p>
   <ul class="thm">
-    <li><span class="tag">Definition B.1</span><h3 class="dispm">Local effect dictionary</h3><div class="box"><span>\(g_{i,v} = J_{i,s_v}\, u_v(x_i)\)</span><span>\(J_{i,s_v} = \dfrac{\partial b(f_\theta, x_i)}{\partial h_{s_v}(x_i)}\)</span><span>\(q \approx G\beta\)</span></div><p>Each candidate’s first order effect on every target readout is one column of \(G\), taken at the unpatched model. A preservation dictionary \(H\) is built the same way from a differentiable surrogate of the off-target observable.</p></li>
+    <li><span class="tag">Appendix B.1</span><h3 class="dispm">Local effect dictionary</h3><div class="box"><span>\(g_{i,v} = J_{i,s_v}\, u_v(x_i)\)</span><span>\(J_{i,s_v} = \dfrac{\partial b(f_\theta, x_i)}{\partial h_{s_v}(x_i)}\)</span><span>\(q \approx G\beta\)</span></div><p>Each candidate’s first order effect on every target readout is one column of \(G\), taken at the unpatched model. A preservation dictionary \(H\) is built the same way from a differentiable surrogate of the off-target observable.</p></li>
     <li><span class="tag">Theorem 1</span><h3 class="dispm">Local linearization error</h3><div class="box"><span>\(\|\Phi_S(\beta_S) - G_S\beta_S\|_2 \le \dfrac{L_S}{2}\, \beta_S^{\top} W_{SS}\, \beta_S\)</span></div><p>Inside the energy ball the model departs from its linearization by at most the curvature bound \(L_S\) times half the energy. Target recovery therefore holds whenever \(\|q - G_S\beta_S\|_2 + L_S\kappa/2 \le \varepsilon(\|q\|_2 + \xi)\).</p></li>
     <li><span class="tag">Equation B.19</span><h3 class="dispm">Local target controllability</h3><div class="box"><span>\(\chi_\kappa(S) = \displaystyle\min_{\beta_S^{\top} W_{SS}\beta_S \le \kappa} \frac{\|\bar q - \bar G_S\beta_S\|_2}{\|\bar q\|_2 + \xi}\)</span></div><p>A support reaches the target exactly at first order within budget if and only if \(\bar q \in \operatorname{range}(\bar G_S)\), a span condition, and \(E_{\min}(S) \le \kappa\), an energy condition.</p></li>
     <li><span class="tag">Theorem 2</span><h3 class="dispm">Minimum energy interpolation</h3><div class="box"><span>\(\beta_S^{\dagger} = W_{SS}^{-1/2}\, \tilde G_S^{+}\, \bar q\)</span><span>\((\beta_S^{\dagger})^{\top} W_{SS}\, \beta_S^{\dagger} \le \dfrac{\|\bar q\|_2^2}{\sigma_{\min}^{+}(\tilde G_S)^2}\)</span></div><p>In whitened coordinates \(\tilde G_S = \bar G_S W_{SS}^{-1/2}\), the cheapest exact fit is a pseudoinverse. A support with a small nonzero singular value can demand far more energy to reach the same target.</p></li>
@@ -408,8 +414,8 @@ html[lang="zh-CN"] body{line-break:strict}
   <p class="label">05 / Selectors</p>
   <h2 class="disp h2" id="h-sel">Two selectors.<br>One pipeline.</h2>
   <div class="sel">
-    <div><h3 class="disp">Driver-OMP</h3><p>Fits the requested displacement by sparse residual fitting: add the candidate best aligned with what is still missing, refit, repeat. In its simplest setting it reduces to orthogonal matching pursuit.</p><div class="box">\(v_k = \arg\max_{v \notin S} \dfrac{|\langle g_v,\ \bar q - \bar G_S\beta_S \rangle|}{\|g_v\|_2}\)</div></div>
-    <div><h3 class="disp">Coverage-Driver</h3><p>Adds candidates by saturated coverage across prompts, so the support keeps working when the prompt changes. Greedy selection carries the \(1 - 1/e\) guarantee.</p><div class="box">\(S \leftarrow S \cup \{\arg\max_{v} C(S \cup \{v\}) - C(S)\}\)</div></div>
+    <div><h3 class="disp">Driver-OMP</h3><p>Fits the requested displacement by sparse residual fitting: add the candidate best aligned with what is still missing, refit, repeat. In its simplest setting it reduces to orthogonal matching pursuit, the rule shown here; the full score also normalizes by cost and adds regularization (Eq. C.28).</p><div class="box">\(v_k = \arg\max_{v \notin S} \dfrac{|\langle g_v,\ \bar q - \bar G_S\beta_S \rangle|}{\|g_v\|_2}\)</div></div>
+    <div><h3 class="disp">Coverage-Driver</h3><p>Adds candidates by saturated coverage across prompts, so the support keeps working when the prompt changes. Under a pure cardinality budget, greedy selection carries the \(1 - 1/e\) guarantee.</p><div class="box">\(S \leftarrow S \cup \{\arg\max_{v} C(S \cup \{v\}) - C(S)\}\)</div></div>
   </div>
   <div class="pipe" id="pipe">
     <div class="st"><b>Local proposal</b><span>A selector proposes a support from the linear dictionary.</span><i></i></div><span class="ar" aria-hidden="true"><svg class="ic"><use href="#e"/></svg></span>

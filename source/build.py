@@ -133,7 +133,8 @@ def main():
          "author": {"@type": "Person", "name": "Xizhe Zhang", "identifier": "https://orcid.org/0000-0002-8684-4591"},
          "datePublished": "2026", "description": DESC, "url": URL,
          "isPartOf": {"@type": "Event", "name": "NeurIPS 2026"},
-         "codeRepository": "https://github.com/zxzok/sparse-internal-control"},
+         "codeRepository": "https://github.com/zxzok/sparse-internal-control",
+         "sameAs": "https://arxiv.org/abs/2611.04349"},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
     ]

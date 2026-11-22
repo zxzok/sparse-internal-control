@@ -187,7 +187,8 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .res-list a:hover .t{transform:translateX(10px)}
 .res-list a:hover svg.big{transform:translate(8px,-8px)}
 .cite-row{position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:24px; height:calc(var(--u) * 166); padding-top:calc(var(--u) * 28); overflow:hidden}
-.cite-top{display:flex; align-items:center; gap:calc(var(--u) * 20)}
+.cite-top{display:flex; flex-wrap:wrap; align-items:center; gap:calc(var(--u) * 6) calc(var(--u) * 20)}
+a.copy{text-decoration:none}
 .cite p.c{font-size:calc(var(--u) * 21); line-height:1.38; margin-top:calc(var(--u) * 4)}
 .copy{font-family:var(--mono); font-weight:600; font-size:max(11px, calc(var(--u) * 14)); letter-spacing:.08em; text-transform:uppercase; color:var(--lime); border-bottom:2px solid var(--lime); line-height:1.3}
 .outline{position:absolute; left:calc(var(--u) * 637); top:calc(var(--u) * 14); font-size:calc(var(--u) * 230); letter-spacing:0; line-height:1; color:transparent; -webkit-text-stroke:1.5px var(--g3); pointer-events:none; user-select:none}
@@ -312,6 +313,7 @@ html[lang="zh-CN"] .xr-title{font-family:var(--display); font-weight:900; font-s
 .xr-score a:hover{background:#1B1B1A}
 .xr-score .n{font-family:var(--mono); font-weight:600; font-size:max(11px, calc(var(--u) * 13)); letter-spacing:.08em; color:var(--g1); text-transform:uppercase}
 .xr-score .t{font-family:var(--display); font-weight:900; font-stretch:68%; font-size:calc(var(--u) * 30); line-height:1; text-transform:uppercase}
+.gk{text-transform:none}
 .chip{justify-self:start; display:inline-flex; align-items:center; gap:6px; padding:4px 9px; font-family:var(--mono); font-weight:600; font-size:max(11px, calc(var(--u) * 13)); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; border:2px solid currentColor}
 .chip.ok{background:var(--lime); border-color:var(--lime); color:var(--black)}
 .chip.mid{color:var(--cream)}
@@ -375,6 +377,9 @@ html[lang="zh-CN"] body{line-break:strict}
   .open .links{display:flex; position:fixed; top:calc(64px + env(safe-area-inset-top,0px)); left:0; right:0; flex-direction:column; align-items:flex-start; gap:12px; padding:24px var(--pl) 32px; background:var(--black); border-bottom:2px solid var(--rule-dark)}
   .open .links a{font-size:2rem; line-height:2.5rem}
 }
+@media (min-width:1041px) and (max-width:1360px){
+  .links .nav-ax{display:none}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:1ms !important; animation:none !important}
@@ -399,6 +404,7 @@ html[lang="zh-CN"] body{line-break:strict}
       <a href="#experiments">Experiments</a>
       <a href="theory.html">Theory</a>
       <a href="{{PAPER_URL}}" target="_blank" rel="noopener">Paper <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+      <a class="nav-ax" href="https://arxiv.org/abs/2611.04349" target="_blank" rel="noopener">arXiv <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
       <a href="https://github.com/zxzok/sparse-internal-control" target="_blank" rel="noopener">Code <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
       <a href="media/sparse-control-talk-neurips2026.mp4" target="_blank" rel="noopener">Talk <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
     </nav>
@@ -499,22 +505,22 @@ html[lang="zh-CN"] body{line-break:strict}
   <h2 class="ex-h1" id="h-exp">Testing internal control.</h2>
   <p class="ex-lead">Exploratory studies across four behavior families.</p>
   <div class="exp">
-    <a class="ex" href="#results" data-task="ioi" aria-haspopup="dialog">
+    <a class="ex" href="#experiments" data-task="ioi" aria-haspopup="dialog">
       <div class="ex-top"><p class="label">01 / Indirect object identification</p></div>
       <div class="ex-mrow"><p class="ex-model">GPT-2 small</p><span class="ex-go">Six-axis results <svg class="ic" aria-hidden="true"><use href="#e"/></svg></span></div>
       <div class="ex-vis"><svg id="ioi" viewBox="-2 -2 424 180" role="img" aria-label="The letters I O I drawn in tiles"></svg></div>
     </a>
-    <a class="ex" href="#results" data-task="mcqa" aria-haspopup="dialog">
+    <a class="ex" href="#experiments" data-task="mcqa" aria-haspopup="dialog">
       <div class="ex-top"><p class="label">02 / Multiple-choice answering</p></div>
       <div class="ex-mrow"><p class="ex-model">MMLU Humanities &amp; STEM · Qwen3-4B</p><span class="ex-go">Six-axis results <svg class="ic" aria-hidden="true"><use href="#e"/></svg></span></div>
       <div class="ex-vis"><div style="width:100%"><div class="letters" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><svg class="bar" data-n="28" data-on="5,14,24" viewBox="0 0 700 22" aria-hidden="true"></svg></div></div>
     </a>
-    <a class="ex" href="#results" data-task="sent" aria-haspopup="dialog">
+    <a class="ex" href="#experiments" data-task="sent" aria-haspopup="dialog">
       <div class="ex-top"><p class="label">03 / Sentiment steering</p></div>
       <div class="ex-mrow"><p class="ex-model">GPT-2 small</p><span class="ex-go">Six-axis results <svg class="ic" aria-hidden="true"><use href="#e"/></svg></span></div>
       <div class="ex-vis"><div style="width:100%"><p class="pair dispm"><span>positive</span><span class="slash">/</span><span class="off">negative</span></p><svg class="bar" data-n="28" data-on="3,21" viewBox="0 0 700 22" aria-hidden="true"></svg></div></div>
     </a>
-    <a class="ex" href="#results" data-task="ref" aria-haspopup="dialog">
+    <a class="ex" href="#experiments" data-task="ref" aria-haspopup="dialog">
       <div class="ex-top"><p class="label">04 / Refusal steering</p></div>
       <div class="ex-mrow"><p class="ex-model">Qwen3-1.7B</p><span class="ex-go">Six-axis results <svg class="ic" aria-hidden="true"><use href="#e"/></svg></span></div>
       <div class="ex-vis"><div style="width:100%"><p class="pair long dispm"><span>refusal</span><span class="slash">/</span><span class="off">compliance</span></p><svg class="bar" data-n="28" data-on="4,13,24" viewBox="0 0 700 22" aria-hidden="true"></svg></div></div>
@@ -541,13 +547,16 @@ html[lang="zh-CN"] body{line-break:strict}
   </ul>
   <div class="cite-row">
     <div class="cite">
-      <div class="cite-top"><p class="label">Cite this work</p><button class="copy" id="copy-bib" type="button">Copy BibTeX</button></div>
+      <div class="cite-top"><p class="label">Cite this work</p><button class="copy" id="copy-bib" type="button">Copy BibTeX</button><a class="copy" href="https://arxiv.org/abs/2611.04349" target="_blank" rel="noopener">arXiv:2611.04349</a></div>
       <p class="c">Xizhe Zhang.<br>Sparse Internal Control of Language Models.<br>NeurIPS 2026.</p>
       <pre class="sr" id="bib">@inproceedings{zhang2026sparse,
   title     = {Sparse Internal Control of Language Models},
   author    = {Zhang, Xizhe},
   booktitle = {Advances in Neural Information Processing Systems},
-  year      = {2026}
+  year      = {2026},
+  eprint    = {2611.04349},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2611.04349}
 }</pre>
     </div>
     <p class="disp outline" aria-hidden="true">Control</p>
@@ -898,8 +907,8 @@ $$('.ax').forEach(b => b.addEventListener('click', () => {
           x: I18N.L(`The opposite patch returns target-side inputs toward the source on every seed, with ratios from ${f2(Math.min(...rev.map(r => r.P)))} to ${f2(Math.max(...rev.map(r => r.P)))}.`, `反向补丁在每个种子上都把目标侧输入拉回源，比值在 ${f2(Math.min(...rev.map(r => r.P)))} 到 ${f2(Math.max(...rev.map(r => r.P)))} 之间。`), f: I18N.L('Reversal ratio with evaluation-pair directions, 10 seeds.', '使用评价对方向的反转比值，10 个种子。') },
         { v: ['info', I18N.L('Supporting', '辅助研究')], draw: s => lines(s, { x: [-1, 2], y: [-1.25, 2.25], xt: [-1, 0, 1, 2], yt: [-1, 0, 1, 2], xl: 'dose γ', yl: 'margin progress', h0: [{ y: 1, label: 'target' }, { y: 0, c: K.ax, d: null, w: 1 }], series: [{ pts: d.dose['random_matched'], c: F, d: '6 4' }, { pts: d.dose['Driver-OMP'], c: P }], legend: [[P, 'Driver-OMP'], [F, 'random sites', '6 4']] }),
           x: I18N.L('Driver-OMP’s progress grows steadily with the dose, in both directions and past γ = 1. Random sites barely move the margin.', 'Driver-OMP 的进展随剂量稳定增长，正负两个方向都成立，并能越过 γ = 1。随机位点几乎不改变裕度。'), f: I18N.L('Mean margin progress; Driver-OMP k = 4 (2 seeds), random sites (3 seeds).', '平均裕度进展；Driver-OMP k = 4（2 个种子），随机位点（3 个种子）。') },
-        { v: ['ok', I18N.L('Pass · 24/24', '通过 · 24/24')], draw: s => traj(s, d.fb, .3, 'IO–S margin'), tiles: s => tiles(s, [{ label: 'hits', hit: hitsOf(d, 'P', 'Driver-OMP').hit, n: hitsOf(d, 'P', 'Driver-OMP').n, c: P }]),
-          x: I18N.L('Adjusting only the dose from the measured error hits all 24 requested margins (3 seeds × 8 targets).', '仅根据测得误差调整剂量，就命中了全部 24 个指定裕度（3 个种子 × 8 个目标）。'), f: I18N.L('Lines: seed 0, eight targets, Driver-OMP with evaluation-pair directions.', '曲线：种子 0、八个目标，Driver-OMP，使用评价对方向。') },
+        { v: ['ok', I18N.L('Pass · 24/24', '通过 · 24/24')], draw: s => traj(s, d.fb, .3, 'IO–S margin'), tiles: s => tiles(s, [{ label: 'P', hit: hitsOf(d, 'P', 'Driver-OMP').hit, n: hitsOf(d, 'P', 'Driver-OMP').n, c: P }]),
+          x: I18N.L('Adjusting only the dose from the measured error hits all 24 requested margins (3 seeds × 8 targets).', '仅根据测得误差调整剂量，就命中了全部 24 个指定裕度（3 个种子 × 8 个目标）。'), f: I18N.L(`Lines: seed 0, eight targets, Driver-OMP with evaluation-pair directions. ${d.hits0} of the 24 targets are already met at zero dose.`, `曲线：种子 0、八个目标，Driver-OMP，使用评价对方向。24 个目标中有 ${d.hits0} 个在零剂量时已达标。`) },
         { v: ['na', I18N.L('Not on panel', '不在面板中')], draw: s => na(s, 'NOT ON THE PANEL', 'IOI is outside the shared 32-prompt preservation panel'),
           x: I18N.L('IOI is not part of the shared off-target panel. Its dose study tracks the change at non-answer positions instead.', 'IOI 不在共享的非目标面板中，其剂量研究改为追踪非答案位置上的变化。'), f: I18N.L('See the IOI dose records in the repository.', '见仓库中的 IOI 剂量记录。') },
         { v: ['mid', I18N.L('Partial · ', '部分 · ') + f2(ru.refit)], draw: s => vbars(s, { groups: d.reuse.map(r => ({ label: r.m, dim: r.m === 'Random', vals: [r.refit, r.frozen] })), colors: [P, F], y: [-.8, 1.1], yt: [-.5, 0, .5, 1], hl: 1, hlLabel: 'full recovery', legend: [[P, 'refit strengths'], [F, 'fixed strengths']] }),
@@ -914,10 +923,10 @@ $$('.ax').forEach(b => b.addEventListener('click', () => {
           x: I18N.L(`With evaluation-pair directions, Coverage-Driver lands within ε on held-out questions in ${cd.Pc} seeds (${f2(cd.P)}). With training-mean directions every selector stays near the source (≈ ${f2(cd.F)}).`, `使用评价对方向时，Coverage-Driver 在留出题目上有 ${cd.Pc} 个种子落在 ε 以内（${f2(cd.P)}）。使用训练均值方向时，所有选择器都停在源附近（≈ ${f2(cd.F)}）。`), f: I18N.L('Held-out Rel_tar(1), mean over 8 seeds.', '留出 Rel_tar(1)，8 个种子的均值。') },
         { v: ['ok', I18N.L('Pass · ', '通过 · ') + rv.Pc], draw: s => hbars(s, revPF(d)),
           x: I18N.L(`The opposite patch pushes target-side answers back with ratio ${f2(rv.P)} (P, ${rv.Pc} seeds). Training-mean directions barely move them (${f2(rv.F)}).`, `反向补丁把目标侧答案推回，比值 ${f2(rv.P)}（P 方向，${rv.Pc} 个种子）。训练均值方向几乎推不动（${f2(rv.F)}）。`), f: I18N.L('Reversal ratio, mean over 8 seeds.', '反转比值，8 个种子的均值。') },
-        { v: ['mid', rhoP.pass_ + ' ρ ≥ 0.95'], draw: s => lines(s, { x: [-1, 2], y: [-1.15, 1.2], xt: [-1, 0, 1, 2], yt: [-1, 0, 1], xl: 'dose γ', yl: 'target progress', h0: [{ y: 1, label: 'target' }, { y: 0, c: K.ax, d: null, w: 1 }], series: [{ pts: d.dose['Coverage-Driver|F'], c: F, d: '6 4' }, { pts: d.dose['Coverage-Driver|P'], c: P }], legend: [[P, 'P'], [F, 'F', '6 4']] }),
+        { v: ['mid', rhoP.pass_ + ' <span class="gk">ρ</span> ≥ 0.95'], draw: s => lines(s, { x: [-1, 2], y: [-1.15, 1.2], xt: [-1, 0, 1, 2], yt: [-1, 0, 1], xl: 'dose γ', yl: 'target progress', h0: [{ y: 1, label: 'target' }, { y: 0, c: K.ax, d: null, w: 1 }], series: [{ pts: d.dose['Coverage-Driver|F'], c: F, d: '6 4' }, { pts: d.dose['Coverage-Driver|P'], c: P }], legend: [[P, 'P'], [F, 'F', '6 4']] }),
           x: I18N.L(`Progress rises with γ and levels off near the target; ${rhoP.pass_} Coverage-Driver curves are ordered with ρ ≥ 0.95. With F directions, ${rhoF.neg} run the wrong way.`, `进展随 γ 上升，并在目标附近趋于平稳；${rhoP.pass_} 条 Coverage-Driver 曲线满足 ρ ≥ 0.95。使用 F 方向时，${rhoF.neg} 条方向相反。`), f: I18N.L('Mean progress over 8 seeds, Coverage-Driver, ten doses.', '8 个种子的平均进展，Coverage-Driver，十个剂量。') },
         { v: ['ok', hp.hit + '/' + hp.n + I18N.L(' hits', ' 命中')], draw: s => traj(s, d.fb, .3, 'answer margin'), tiles: s => tiles(s, [{ label: 'P', hit: hp.hit, n: hp.n, c: P }, { label: 'F', hit: hf.hit, n: hf.n, c: F }]),
-          x: I18N.L(`Feedback-adjusted doses hit ${hp.hit} of ${hp.n} requested targets with P directions and ${hf.hit} of ${hf.n} with F, where the output stalls short of the target.`, `反馈调整的剂量在 P 方向下命中 ${hp.hit}/${hp.n} 个指定目标，在 F 方向下只命中 ${hf.hit}/${hf.n} 个，输出停在目标之前。`), f: I18N.L('Lines: seed 0, six targets, Coverage-Driver. Tolerance 0.3.', '曲线：种子 0、六个目标，Coverage-Driver。容差 0.3。') },
+          x: I18N.L(`Feedback-adjusted doses hit ${hp.hit} of ${hp.n} requested targets with P directions and ${hf.hit} of ${hf.n} with F, where the output stalls short of the target.`, `反馈调整的剂量在 P 方向下命中 ${hp.hit}/${hp.n} 个指定目标，在 F 方向下只命中 ${hf.hit}/${hf.n} 个，输出停在目标之前。`), f: I18N.L(`Lines: seed 0, six targets, Coverage-Driver. Tolerance 0.3. ${d.hits0} of the ${hp.n} targets are already met at zero dose.`, `曲线：种子 0、六个目标，Coverage-Driver。容差 0.3。${hp.n} 个目标中有 ${d.hits0} 个在零剂量时已达标。`) },
         { v: ['no', I18N.L('Fail · ', '未通过 · ') + pr.seeds], draw: s => hbars(s, pres(d)),
           x: I18N.L(`Off-target prompts move: median KL ${f2(pr.median)}, about ${Math.round(pr.median / .001)} times the δ = 0.001 budget, and no seed passes.`, `非目标提示发生了变化：KL 中位数 ${f2(pr.median)}，约为 δ = 0.001 预算的 ${Math.round(pr.median / .001)} 倍，没有种子通过。`), f: I18N.L('Shared 32-prompt panel, 256 prompt–seed observations per selector.', '共享的 32 条提示面板，每个选择器 256 个提示–种子观测。') },
         { v: ['info', I18N.L('Recovery ', '恢复率 ') + f2(ru.refit)], draw: s => vbars(s, { groups: d.reuse.map(r => ({ label: r.m, dim: r.m === 'Random', vals: [r.refit, r.frozen] })), colors: [P, F], y: [0, 1.2], yt: [0, .5, 1], hl: 1, hlLabel: 'full recovery', legend: [[P, 'refit strengths'], [F, 'fully frozen']] }),
@@ -948,10 +957,10 @@ $$('.ax').forEach(b => b.addEventListener('click', () => {
         x: I18N.L(`No selector reaches the held-out target: Rel_tar stays near ${f2(cd.P)} with either direction, on 0 of 8 seeds.`, `没有选择器到达留出目标：无论哪种方向，Rel_tar 都停在 ${f2(cd.P)} 附近，8 个种子全部未通过。`), f: I18N.L('Held-out Rel_tar(1), mean over 8 seeds.', '留出 Rel_tar(1)，8 个种子的均值。') },
       { v: ['no', I18N.L('Fail · 0/8', '未通过 · 0/8')], draw: s => hbars(s, revPF(d)),
         x: I18N.L(`The opposite patch does not bring outputs back: ratios ${f2(Math.min(...d.rev.map(r => Math.min(r.P, r.F))))} to ${f2(Math.max(...d.rev.map(r => Math.max(r.P, r.F))))}, far below 2, on every seed.`, `反向补丁无法把输出拉回：比值在 ${f2(Math.min(...d.rev.map(r => Math.min(r.P, r.F))))} 到 ${f2(Math.max(...d.rev.map(r => Math.max(r.P, r.F))))} 之间，每个种子都远低于 2。`), f: I18N.L('Reversal ratio, mean over 8 seeds.', '反转比值，8 个种子的均值。') },
-      { v: ['ok', 'ρ = 1 · 48/48'], draw: s => lines(s, { x: [-1, 2], y: [-.3, 1.1], xt: [-1, 0, 1, 2], yt: [0, .5, 1], xl: 'dose γ', yl: 'target progress', h0: [{ y: 1, label: 'target' }, { y: 0, c: K.ax, d: null, w: 1 }], series: [{ pts: d.dose['Coverage-Driver|F'], c: F, d: '6 4' }, { pts: d.dose['Coverage-Driver|P'], c: P }], legend: [[P, 'P'], [F, 'F', '6 4']] }),
+      { v: ['ok', '<span class="gk">ρ</span> = 1 · 48/48'], draw: s => lines(s, { x: [-1, 2], y: [-.3, 1.1], xt: [-1, 0, 1, 2], yt: [0, .5, 1], xl: 'dose γ', yl: 'target progress', h0: [{ y: 1, label: 'target' }, { y: 0, c: K.ax, d: null, w: 1 }], series: [{ pts: d.dose['Coverage-Driver|F'], c: F, d: '6 4' }, { pts: d.dose['Coverage-Driver|P'], c: P }], legend: [[P, 'P'], [F, 'F', '6 4']] }),
         x: I18N.L(`All 48 curves are perfectly ordered (ρ = 1), yet progress is only ${f2(d.dose['Coverage-Driver|P'].find(p => p[0] === 1)[1])} at the nominal dose γ = 1. Ordered is not the same as reaching or reversing.`, `全部 48 条曲线完全有序（ρ = 1），但在名义剂量 γ = 1 处进展只有 ${f2(d.dose['Coverage-Driver|P'].find(p => p[0] === 1)[1])}。有序并不等于能到达或能反转。`), f: I18N.L('Mean progress over 8 seeds, Coverage-Driver, ten doses.', '8 个种子的平均进展，Coverage-Driver，十个剂量。') },
       { v: ['mid', hp.hit + '/' + hp.n + I18N.L(' hits', ' 命中')], draw: s => traj(s, d.fb, .1, 'refusal margin'), tiles: s => tiles(s, [{ label: 'P', hit: hp.hit, n: hp.n, c: P }, { label: 'F', hit: hf.hit, n: hf.n, c: F }]),
-        x: I18N.L(`Feedback hits ${hp.hit} of ${hp.n} targets with P directions and ${hf.hit} with F, under a tighter tolerance of 0.1.`, `在更严格的 0.1 容差下，反馈在 P 方向命中 ${hp.hit}/${hp.n} 个目标，F 方向命中 ${hf.hit} 个。`), f: I18N.L('Lines: seed 0, five targets, Coverage-Driver.', '曲线：种子 0、五个目标，Coverage-Driver。') },
+        x: I18N.L(`Feedback hits ${hp.hit} of ${hp.n} targets with P directions and ${hf.hit} with F, under a tighter tolerance of 0.1. ${d.hits0} of the ${hp.n} are already met at zero dose.`, `在更严格的 0.1 容差下，反馈在 P 方向命中 ${hp.hit}/${hp.n} 个目标，F 方向命中 ${hf.hit} 个；${hp.n} 个目标中有 ${d.hits0} 个在零剂量时已达标。`), f: I18N.L('Lines: seed 0, five targets, Coverage-Driver.', '曲线：种子 0、五个目标，Coverage-Driver。') },
       { v: ['mid', 'Driver-OMP ' + om.seeds], draw: s => hbars(s, pres(d, r => r.m === 'Driver-OMP')),
         x: I18N.L(`Driver-OMP keeps the seed-mean KL under δ = 0.001 on ${om.seeds} seeds (${om.all} on every prompt), the only selector to pass anywhere.`, `Driver-OMP 在 ${om.seeds} 个种子上把种子均值 KL 保持在 δ = 0.001 以下（${om.all} 个种子在每条提示上都满足），是唯一在任何任务上通过的选择器。`), f: I18N.L('Shared 32-prompt panel, training-mean directions.', '共享的 32 条提示面板，训练均值方向。') },
       { v: ['na', I18N.L('Not evaluated', '未评测')], draw: s => na(s, 'NOT EVALUATED', 'no held-out reuse experiment for Refusal'),

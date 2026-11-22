@@ -259,9 +259,13 @@ html[lang="zh-CN"] body{line-break:strict}
   .open .links{display:flex; position:fixed; top:calc(64px + env(safe-area-inset-top,0px)); left:0; right:0; flex-direction:column; align-items:flex-start; gap:12px; padding:24px var(--pl) 32px; background:var(--black); border-bottom:2px solid var(--rule-dark)}
   .open .links a{font-size:2rem; line-height:2.5rem}
 }
+@media (min-width:1041px) and (max-width:1260px){
+  .links .nav-ax{display:none}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:1ms !important; animation:none !important}
+  .t-title{transition:none !important}
 }
 /* protocol page */
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
@@ -312,6 +316,7 @@ html[lang="zh-CN"] body{line-break:strict}
 .res caption{text-align:left; font-family:var(--mono); font-weight:600; font-size:max(12px, calc(var(--u) * 14)); letter-spacing:.08em; text-transform:uppercase; padding-bottom:calc(var(--u) * 10)}
 .res th,.res td{text-align:left; padding:calc(var(--u) * 9) calc(var(--u) * 10) calc(var(--u) * 9) 0; border-bottom:2px solid currentColor; vertical-align:top}
 .dark .res th,.dark .res td{border-color:#3A3A37}
+.gk{text-transform:none}
 .res th{font-family:var(--mono); font-weight:600; font-size:max(11px, calc(var(--u) * 13)); letter-spacing:.06em; text-transform:uppercase}
 .res td.v{font-family:var(--mono); font-weight:500; white-space:nowrap}
 .res .ok{font-weight:700}
@@ -387,6 +392,7 @@ html[lang="zh-CN"] body{line-break:strict}
       <a href="./#experiments">Experiments</a>
       <a href="theory.html">Theory</a>
       <a href="{{PAPER_URL}}" target="_blank" rel="noopener">Paper <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+      <a class="nav-ax" href="https://arxiv.org/abs/2611.04349" target="_blank" rel="noopener">arXiv <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
       <a href="https://github.com/zxzok/sparse-internal-control" target="_blank" rel="noopener">Code <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
     </nav>
     <div class="lang-sw" role="group" aria-label="Language / 语言" data-noi18n><button type="button" data-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-lang-btn="zh" aria-pressed="false">中文</button></div>
@@ -484,7 +490,7 @@ html[lang="zh-CN"] body{line-break:strict}
     </div>
     <div>
       <div class="stage"><p class="stage-k">Support fixed, dose varies</p><svg class="scene" data-s="3" viewBox="0 0 600 170" role="img" aria-label="Dose response animation"></svg><div class="stage-bar"><label class="stage-sl"><span class="sr">Dose γ</span><input type="range" min="0" max="1" step="0.01" value="0.8"></label><p class="stage-cap">Same sites at every dose; only the scale changes.</p><span class="stage-st">γ 0.80</span></div></div>
-      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted</caption><thead><tr><th scope="col">Task</th><th scope="col">ρ ≥ .95, P</th><th scope="col">ρ ≤ −.95, P</th><th scope="col">ρ ≥ .95, F</th><th scope="col">ρ ≤ −.95, F</th></tr></thead><tbody><tr><th scope="row">MCQA Humanities</th><td class="v">5/8</td><td class="v">0/8</td><td class="v">5/8</td><td class="v">3/8</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">6/8</td><td class="v">0/8</td><td class="v">4/8</td><td class="v">4/8</td></tr><tr><th scope="row">Refusal</th><td class="v">8/8</td><td class="v">0/8</td><td class="v">8/8</td><td class="v">0/8</td></tr></tbody></table></div>
+      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted</caption><thead><tr><th scope="col">Task</th><th scope="col"><span class="gk">ρ</span> ≥ .95, P</th><th scope="col"><span class="gk">ρ</span> ≤ −.95, P</th><th scope="col"><span class="gk">ρ</span> ≥ .95, F</th><th scope="col"><span class="gk">ρ</span> ≤ −.95, F</th></tr></thead><tbody><tr><th scope="row">MCQA Humanities</th><td class="v">5/8</td><td class="v">0/8</td><td class="v">5/8</td><td class="v">3/8</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">6/8</td><td class="v">0/8</td><td class="v">4/8</td><td class="v">4/8</td></tr><tr><th scope="row">Refusal</th><td class="v">8/8</td><td class="v">0/8</td><td class="v">8/8</td><td class="v">0/8</td></tr></tbody></table></div>
       <p class="axr">All 48 Refusal curves are perfectly ordered, yet Refusal fails reachability and reversal. With training-mean directions, MCQA curves run the wrong way on up to half the seeds.</p>
     </div>
   </div>
@@ -505,7 +511,7 @@ html[lang="zh-CN"] body{line-break:strict}
     </div>
     <div>
       <div class="stage"><p class="stage-k">Target error drives the dose</p><svg class="scene" data-s="4" viewBox="0 0 600 170" role="img" aria-label="Feedback controllability animation"></svg><div class="stage-bar"><button class="stage-btn" type="button">One feedback step</button><p class="stage-cap">Only γ changes between steps.</p><span class="stage-st">Update 0</span></div></div>
-      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted</caption><thead><tr><th scope="col">Task</th><th scope="col">hits, P</th><th scope="col">MAE, P</th><th scope="col">hits, F</th><th scope="col">MAE, F</th></tr></thead><tbody><tr><th scope="row">IOI (Driver-OMP)</th><td class="v">24/24</td><td class="v">0.135</td><td class="v">—</td><td class="v"></td></tr><tr><th scope="row">MCQA Humanities</th><td class="v">46/48</td><td class="v">0.238</td><td class="v">8/48</td><td class="v">1.924</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">47/48</td><td class="v">0.132</td><td class="v">7/48</td><td class="v">2.449</td></tr><tr><th scope="row">Refusal</th><td class="v">21/40</td><td class="v"></td><td class="v">21/40</td><td class="v"></td></tr><tr><th scope="row">Sentiment</th><td class="v">not evaluated</td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted</caption><thead><tr><th scope="col">Task</th><th scope="col">hits, P</th><th scope="col">MAE, P</th><th scope="col">hits, F</th><th scope="col">MAE, F</th><th scope="col">zero-dose hits</th></tr></thead><tbody><tr><th scope="row">IOI (Driver-OMP)</th><td class="v">24/24</td><td class="v">0.135</td><td class="v">—</td><td class="v"></td><td class="v">2/24</td></tr><tr><th scope="row">MCQA Humanities</th><td class="v">46/48</td><td class="v">0.238</td><td class="v">8/48</td><td class="v">1.924</td><td class="v">6/48</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">47/48</td><td class="v">0.132</td><td class="v">7/48</td><td class="v">2.449</td><td class="v">3/48</td></tr><tr><th scope="row">Refusal</th><td class="v">21/40</td><td class="v">0.117</td><td class="v">21/40</td><td class="v">0.117</td><td class="v">10/40</td></tr><tr><th scope="row">Sentiment</th><td class="v">not evaluated</td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
       <p class="axr">With evaluation-pair directions, feedback hits nearly every MCQA target in about four readouts. Training-mean directions stall short of the target even after eleven.</p>
     </div>
   </div>
@@ -517,7 +523,7 @@ html[lang="zh-CN"] body{line-break:strict}
       <h2 class="disp axh" id="h-preserve">Off-target preservation</h2>
       <p class="axq">How much do non-target outputs change?</p>
       <dl class="spec">
-        <div><dt>Probe</dt><dd>Apply the intervention at its nominal dose to a fixed panel of 32 unrelated MMLU prompts (16 Humanities, 16 STEM): 256 prompt–seed observations per selector.</dd></div>
+        <div><dt>Probe</dt><dd>Apply the intervention at its nominal dose to a fixed panel of 32 MMLU prompts (16 Humanities, 16 STEM): 256 prompt–seed observations per selector.</dd></div>
         <div><dt>Statistic</dt><dd>Full-vocabulary \(\mathrm{KL}\big(p_\theta \,\Vert\, p_\theta^{\beta}\big)\) in nats, unpatched against patched, summarized by mean, median, nearest-rank P95 and maximum.</dd></div>
         <div><dt>Passes when</dt><dd>\(\mathrm{KL} \le \delta = 0.001\), counted twice: on the seed mean, and on every prompt of the seed.</dd></div>
         <div><dt>Reported as</dt><dd>Passing seeds under each rule, with the KL distribution.</dd></div>
@@ -526,7 +532,7 @@ html[lang="zh-CN"] body{line-break:strict}
     </div>
     <div>
       <div class="stage"><p class="stage-k">Non-target prompts</p><svg class="scene" data-s="5" viewBox="0 0 600 170" role="img" aria-label="Off-target preservation animation"></svg><div class="stage-bar"><button class="stage-btn" type="button">Highlight change</button><p class="stage-cap"><span style="color:#8B8B88">■</span> Baseline &nbsp; <span style="color:#D7EE5B">■</span> Patched</p><span class="stage-st">Same dose</span></div></div>
-      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted</caption><thead><tr><th scope="col">Task</th><th scope="col">median KL</th><th scope="col">mean KL</th><th scope="col">seed mean</th><th scope="col">every prompt</th></tr></thead><tbody><tr><th scope="row">MCQA Humanities</th><td class="v">0.050</td><td class="v">0.110</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">0.060</td><td class="v">0.128</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">Sentiment</th><td class="v">0.0096</td><td class="v">0.011</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">Refusal</th><td class="v">0.0021</td><td class="v">0.0087</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">Refusal, Driver-OMP</th><td class="v">0.00017</td><td class="v">0.0011</td><td class="v">4/8</td><td class="v">2/8</td></tr></tbody></table></div>
+      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted · MCQA with P directions, Sentiment and Refusal with F</caption><thead><tr><th scope="col">Task</th><th scope="col">median KL</th><th scope="col">mean KL</th><th scope="col">seed mean</th><th scope="col">every prompt</th></tr></thead><tbody><tr><th scope="row">MCQA Humanities</th><td class="v">0.050</td><td class="v">0.110</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">0.060</td><td class="v">0.128</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">Sentiment</th><td class="v">0.0096</td><td class="v">0.011</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">Refusal</th><td class="v">0.0021</td><td class="v">0.0087</td><td class="v">0/8</td><td class="v">0/8</td></tr><tr><th scope="row">Refusal, Driver-OMP</th><td class="v">0.00017</td><td class="v">0.0011</td><td class="v">4/8</td><td class="v">2/8</td></tr></tbody></table></div>
       <p class="axr">No MCQA or Sentiment seed stays under δ. Only Driver-OMP on Refusal passes, on half the seeds by the mean rule.</p>
     </div>
   </div>
@@ -547,7 +553,7 @@ html[lang="zh-CN"] body{line-break:strict}
     </div>
     <div>
       <div class="stage"><p class="stage-k">Training sites, unseen prompts</p><svg class="scene" data-s="6" viewBox="0 0 600 170" role="img" aria-label="Held-out reuse animation"></svg><div class="stage-bar"><button class="stage-btn" type="button">Show new prompts</button><p class="stage-cap">Reuse the sites and refit, or freeze the whole patch.</p><span class="stage-st">Two reuse regimes</span></div></div>
-      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted</caption><thead><tr><th scope="col">Task</th><th scope="col">refit</th><th scope="col">frozen / fixed</th></tr></thead><tbody><tr><th scope="row">MCQA Humanities</th><td class="v">0.995</td><td class="v">0.033</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">0.944</td><td class="v">0.038</td></tr><tr><th scope="row">IOI</th><td class="v">0.449</td><td class="v">0.298</td></tr><tr><th scope="row">Sentiment, k = 8 (fixed dose)</th><td class="v">1.03</td><td class="v">—</td></tr></tbody></table></div>
+      <div class="resw"><table class="res"><caption>In the paper · Coverage-Driver unless noted</caption><thead><tr><th scope="col">Task</th><th scope="col">refit</th><th scope="col">frozen / fixed</th></tr></thead><tbody><tr><th scope="row">MCQA Humanities</th><td class="v">0.995</td><td class="v">0.033</td></tr><tr><th scope="row">MCQA STEM</th><td class="v">0.944</td><td class="v">0.038</td></tr><tr><th scope="row">IOI</th><td class="v">0.449</td><td class="v">0.298</td></tr><tr><th scope="row">Sentiment, k = 8 (fixed dose)</th><td class="v">—</td><td class="v">1.03 (P) · 0.942 (F)</td></tr></tbody></table></div>
       <p class="axr">Sites transfer: refitting strengths on unseen MCQA questions recovers almost the whole gap. The frozen intervention recovers almost nothing.</p>
     </div>
   </div>
@@ -592,7 +598,7 @@ mcqa_recovery(source, target, patched) <span class="c"># reuse</span></pre>
         <a href="https://github.com/zxzok/sparse-internal-control/blob/main/src/sparse_control/metrics/preservation.py" target="_blank" rel="noopener"><code>metrics/preservation.py</code><span>Off-target preservation</span></a>
         <a href="https://github.com/zxzok/sparse-internal-control/blob/main/src/sparse_control/metrics/reuse.py" target="_blank" rel="noopener"><code>metrics/reuse.py</code><span>Held-out reuse</span></a>
       </div>
-      <p class="cap" style="color:#111">Recalculate every table in the paper from the saved measurements on CPU: <code>python -m sparse_control reproduce</code>, then <code>verify</code>.</p>
+      <p class="cap" style="color:#111">Recalculate every table in the paper from the saved measurements on CPU: <code>python -m sparse_control reproduce --output ../paper-replay</code>, then <code>python -m sparse_control verify --output ../paper-replay</code>.</p>
     </div>
   </div>
 </section>
